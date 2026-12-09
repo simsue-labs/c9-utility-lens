@@ -6,6 +6,17 @@
 <title>C9 Utility Lens — VALORANT utility placement &amp; ability analysis</title>
 <meta name="description" content="Where every VALORANT ability gets cast, where it aims, and what that means for the other side. Built on GRID event data for the Sky's The Limit 2026 Cloud9 x JetBrains hackathon." />
 <link rel="stylesheet" href="style.css" />
+<script>
+  // Surface any runtime failure instead of leaving a blank dashboard.
+  window.__errs = [];
+  const note = (m) => {
+    window.__errs.push(String(m));
+    const c = document.getElementById('coverage');
+    if (c) c.innerHTML = `<span style="color:#ff8fa3">error: ${String(m).slice(0, 160)}</span>`;
+  };
+  window.addEventListener('error', (e) => note(e.message || e.error));
+  window.addEventListener('unhandledrejection', (e) => note(e.reason && e.reason.stack ? e.reason.stack.split('\n')[0] : e.reason));
+</script>
 </head>
 <body>
 <header class="top">
