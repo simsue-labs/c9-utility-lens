@@ -470,16 +470,16 @@ function drawMap() {
   for (const [cell, count] of view.counts) {
     const cx = px(bounds.min.x + ((cell % grid) + 0.5) * (w / grid));
     const cy = py(bounds.min.y + (Math.floor(cell / grid) + 0.5) * (h / grid));
-    const t = Math.log1p(count) / Math.log1p(max);
+    const t = Math.pow(Math.log1p(count) / Math.log1p(max), 1.9);
     const col = heatColor(t);
-    octx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.06 + 0.9 * Math.pow(t, 1.6)})`;
-    const rw = cellW * (0.55 + 0.85 * t);
-    const rh = cellH * (0.55 + 0.85 * t);
+    octx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.04 + 0.92 * t})`;
+    const rw = cellW * (0.6 + 0.8 * t);
+    const rh = cellH * (0.6 + 0.8 * t);
     octx.fillRect(cx - rw / 2, cy - rh / 2, rw, rh);
   }
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  ctx.filter = 'blur(3px)';
+  ctx.filter = 'blur(5px)';
   ctx.globalAlpha = 0.95;
   ctx.drawImage(off, 0, 0);
   ctx.filter = 'none';
