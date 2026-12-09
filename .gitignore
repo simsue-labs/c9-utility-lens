@@ -1,0 +1,30 @@
+# Sky's The Limit 2026 hackathon data — licensed, never commit
+# The GRID feeds, ability supplements, metadata tables and anything derived
+# event-by-event from them must stay out of git (see the data repo's LICENSE).
+stl-hackathon-2026-grid-starter/
+stl-data/
+grid/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+build/
+work/
+data/raw/
+
+# environment / secrets
+.env
+.env.*
+*.pem
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# tooling
+.DS_Store
+*.log

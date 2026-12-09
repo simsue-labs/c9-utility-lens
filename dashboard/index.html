@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C9 Utility Lens — VALORANT utility placement &amp; ability analysis</title>
+<meta name="description" content="Where every VALORANT ability gets cast, where it aims, and what that means for the other side. Built on GRID event data for the Sky's The Limit 2026 Cloud9 x JetBrains hackathon." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">C9</div>
+    <div>
+      <h1>Utility Lens</h1>
+      <p>Ability placement &amp; aim atlas for pro VALORANT</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="atlas" role="tab">Atlas</button>
+    <button class="tab" data-tab="scout" role="tab">Cloud9 Scout</button>
+    <button class="tab" data-tab="insights" role="tab">Counter Insights</button>
+    <button class="tab" data-tab="method" role="tab">Method</button>
+  </nav>
+  <div class="coverage" id="coverage" aria-live="polite">loading data…</div>
+</header>
+
+<main>
+  <!-- ------------------------------------------------------------- ATLAS -->
+  <section class="panel active" id="tab-atlas">
+    <aside class="filters">
+      <div class="field">
+        <label for="map">Map</label>
+        <select id="map"></select>
+      </div>
+
+      <div class="field">
+        <label>Heatmap shows</label>
+        <select id="layer">
+          <option value="all">All utility</option>
+          <option value="agent">By agent</option>
+          <option value="ability">By ability</option>
+          <option value="team">By team</option>
+          <option value="player">By player</option>
+          <option value="band">By event band</option>
+        </select>
+        <select id="layerValue" class="sub"></select>
+      </div>
+
+      <div class="field">
+        <label>Side</label>
+        <div class="segmented" id="side">
+          <button data-side="both" class="on">Both</button>
+          <button data-side="attacker">Attack</button>
+          <button data-side="defender">Defense</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Round phase <span class="hint">multi-select</span></label>
+        <div class="chips" id="phases"></div>
+      </div>
+
+      <div class="field toggles">
+        <label class="check"><input type="checkbox" id="rays" checked /> Aim rays</label>
+        <label class="check"><input type="checkbox" id="sites" checked /> Site clusters</label>
+        <label class="check"><input type="checkbox" id="grid" checked /> Grid</label>
+      </div>
+
+      <button class="ghost" id="reset">Reset filters</button>
+      <p class="fineprint">Positions are GRID cast positions in game units, binned to a
+        <span id="gridSize">48</span>×<span id="gridSize2">48</span> grid over each map's playable bounds.
+        Aggregates only — no raw match data is redistributed.</p>
+    </aside>
+
+    <div class="stage">
+      <div class="stage-head">
+        <div>
+          <h2 id="mapTitle">Lotus</h2>
+          <p id="mapSub">—</p>
+        </div>
+        <div class="sample" id="sampleBadge">
+          <span class="n">0</span>
+          <span class="l">casts in view</span>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="heat" width="960" height="960"></canvas>
+        <div class="tooltip" id="tooltip" hidden></div>
+        <div class="empty" id="empty" hidden>No casts for this filter combination — widen the side or phase filter.</div>
+      </div>
+      <div class="legend">
+        <span>fewer</span><i class="ramp"></i><span>more casts</span>
+        <span class="sep"></span>
+        <span class="key"><i class="dot ray"></i>aim direction</span>
+        <span class="key"><i class="dot site"></i>site cluster (from bomb plants)</span>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <div class="card">
+        <h3>Sample</h3>
+        <div class="big" id="railN">0</div>
+        <p class="muted" id="railLayer">all utility · both sides · all phases</p>
+        <div class="meter"><span id="sampleMeter"></span></div>
+        <p class="fineprint" id="sampleNote"></p>
+      </div>
+
+      <div class="card">
+        <h3>Phase split</h3>
+        <div class="bars" id="phaseBars"></div>
+      </div>
+
+      <div class="card">
+        <h3>Distance to site</h3>
+        <div class="bars" id="siteBars"></div>
+        <p class="fineprint">Share of shown casts that start within 9&nbsp;m of a plant-derived site cluster.</p>
+      </div>
+
+      <div class="card">
+        <h3>Top origins</h3>
+        <ol class="list" id="origins"></ol>
+      </div>
+
+      <div class="card">
+        <h3>Most used in this map</h3>
+        <div class="two-col">
+          <div>
+            <h4>Agents</h4>
+            <ol class="list compact" id="mapAgents"></ol>
+          </div>
+          <div>
+            <h4>Abilities</h4>
+            <ol class="list compact" id="mapAbilities"></ol>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ------------------------------------------------------------- SCOUT -->
+  <section class="panel" id="tab-scout">
+    <aside class="filters">
+      <div class="field">
+        <label for="scoutTeam">Team</label>
+        <select id="scoutTeam"></select>
+      </div>
+      <div class="field">
+        <label for="compareTeam">Compare with</label>
+        <select id="compareTeam"></select>
+      </div>
+      <div class="field">
+        <label for="scoutMap">Map focus</label>
+        <select id="scoutMap"></select>
+      </div>
+      <p class="fineprint">Utility profile of one team against another on the same map. Every number is a
+        cast count from GRID's event feeds plus the ability supplement.</p>
+    </aside>
+
+    <div class="scout-body">
+      <div class="kpis" id="scoutKpis"></div>
+      <div class="card">
+        <h3 id="scoutAgentsTitle">Agent pool</h3>
+        <div class="bars" id="scoutAgents"></div>
+      </div>
+      <div class="card">
+        <h3>Phase &amp; side profile</h3>
+        <div class="bars" id="scoutPhases"></div>
+        <div class="bars" id="scoutSides"></div>
+      </div>
+      <div class="card">
+        <h3>Map-by-map utility load</h3>
+        <table class="table" id="scoutMaps"></table>
+      </div>
+      <div class="card">
+        <h3 id="compareTitle">Head to head on the selected map</h3>
+        <div class="half" id="compareBox"></div>
+      </div>
+      <div class="card">
+        <h3>Scouting read</h3>
+        <ul class="reads" id="scoutReads"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- INSIGHTS -->
+  <section class="panel" id="tab-insights">
+    <aside class="filters">
+      <div class="field">
+        <label for="bandView">Event band</label>
+        <select id="bandView">
+          <option value="americas">VCT Americas (Tier 1 regional)</option>
+          <option value="masters">VALORANT Masters (Tier 1 international)</option>
+          <option value="game-changers">Game Changers (women's circuit)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="insightMap">Map</label>
+        <select id="insightMap"></select>
+      </div>
+      <div class="field">
+        <label>Side</label>
+        <div class="segmented" id="insightSide">
+          <button data-side="both" class="on">Both</button>
+          <button data-side="attacker">Attack</button>
+          <button data-side="defender">Defense</button>
+        </div>
+      </div>
+      <p class="fineprint">Counter notes are generated from measured cast distributions in the chosen band —
+        they are data-derived starting points for review, not verified tactics.</p>
+    </aside>
+
+    <div class="insight-body" id="insightBody"></div>
+  </section>
+
+  <!-- ------------------------------------------------------------ METHOD -->
+  <section class="panel" id="tab-method">
+    <div class="method">
+      <h2>How Utility Lens is built</h2>
+      <p>The project answers one question for every ability cast in the GRID VALORANT corpus:
+        <em>from where, aiming where, in which round state, by whom — and what does the other side do about it?</em></p>
+
+      <h3>Pipeline</h3>
+      <ol>
+        <li><b>Join.</b> Every <code>player-used-ability</code> event in the GRID feed is joined to the
+          ability supplement on <code>grid_event_id</code>. The supplement supplies the interpolated 3D cast
+          position and view vector; the feed supplies the round timeline.</li>
+        <li><b>Round phase.</b> Each feed is replayed for <code>game-started-round</code>,
+          <code>round-ended-freezetime</code>, <code>player-completed-plantBomb</code> and
+          <code>game-ended-round</code> to label each cast: <b>freeze</b>, <b>early</b> (0–25 s of round time),
+          <b>mid</b> (25–50 s), <b>late</b> (50 s+), <b>post-plant</b>.</li>
+        <li><b>Context.</b> Team, side (taken from the live round state, so half-time and overtime swaps are
+          respected), agent and player come from the feed/roster tables; map bounds come from each game's
+          map object.</li>
+        <li><b>Aggregate.</b> Cast positions are binned into a per-map grid; aim vectors into 16 direction
+          sectors; bomb-plant positions are clustered into site regions. Only these aggregates ship to the
+          browser — never a single raw event or cast row.</li>
+      </ol>
+
+      <h3>Data</h3>
+      <p id="methodCoverage"></p>
+      <p class="fineprint">Match data is provided by GRID and licensed for this hackathon only. Derived
+        aggregates are shown here; the raw feeds and any extract of them stay outside this repository.</p>
+
+      <h3>Limits</h3>
+      <ul>
+        <li>Positions are interpolated from ~5 Hz movement samples; a small share of casts are flagged
+          <code>gap_exceeded</code> in the supplement and are included but down-weighted by nothing — treat
+          single-cell hot spots as approximate.</li>
+        <li>Site clusters come from bomb plants, not from official callouts: <b>west / central / east</b> are
+          geometric labels, not A/B/C.</li>
+        <li>Team filters use the team name in each game record, so a renamed org appears under both names.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
