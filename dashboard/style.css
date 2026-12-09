@@ -133,6 +133,7 @@ select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-o
   background: #0a1421; border: 1px solid #2a4260; padding: 6px 9px; border-radius: 8px;
   font-size: 12px; white-space: nowrap; box-shadow: 0 8px 22px rgba(0,0,0,0.5);
 }
+.empty[hidden] { display: none; }
 .empty {
   position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
   color: var(--muted); background: rgba(7, 10, 16, 0.82); padding: 30px; font-size: 13px;

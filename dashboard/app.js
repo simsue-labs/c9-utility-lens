@@ -326,7 +326,7 @@ async function renderAtlas() {
   $('#siteBars').innerHTML = siteBars
     .map(
       (s) => `<div class="bar-row">
-      <span class="lab">${s.label} site</span>
+      <span class="lab">${s.label === 'elsewhere' ? 'elsewhere' : s.label + ' site'}</span>
       <span class="track"><span class="fill" style="width:${(s.share * 100).toFixed(1)}%"></span></span>
       <span class="val">${pct(s.share, 0)}</span></div>`
     )
@@ -458,27 +458,31 @@ function drawMap() {
     }
   }
 
-  // heat
+  // heat: paint cells additively on an offscreen layer, blur it, then composite
   const vals = [...view.counts.values()];
   const max = vals.length ? Math.max(...vals) : 1;
   const cellW = (w / grid) * scale;
   const cellH = (h / grid) * scale;
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
+  const off = document.createElement('canvas');
+  off.width = W;
+  off.height = H;
+  const octx = off.getContext('2d');
   for (const [cell, count] of view.counts) {
     const cx = px(bounds.min.x + ((cell % grid) + 0.5) * (w / grid));
     const cy = py(bounds.min.y + (Math.floor(cell / grid) + 0.5) * (h / grid));
-    const t = Math.pow(count / max, 0.55);
-    const r = Math.max(cellW, cellH) * (0.9 + 0.5 * t);
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    const t = Math.pow(count / max, 0.45);
     const col = heatColor(t);
-    g.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${0.10 + 0.55 * t})`);
-    g.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fill();
+    octx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.18 + 0.82 * t})`;
+    const rw = cellW * (1.1 + 0.7 * t);
+    const rh = cellH * (1.1 + 0.7 * t);
+    octx.fillRect(cx - rw / 2, cy - rh / 2, rw, rh);
   }
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.filter = 'blur(5px)';
+  ctx.globalAlpha = 0.95;
+  ctx.drawImage(off, 0, 0);
+  ctx.filter = 'none';
   ctx.restore();
 
   // aim rose at the weighted centroid of the shown casts
@@ -549,7 +553,7 @@ function drawAimRose(ctx, md, view, px, py, scale, w, h) {
 
   ctx.save();
   ctx.translate(cx, cy);
-  const base = Math.max(w, h) * scale * 0.16;
+  const base = Math.min(w, h) * scale * 0.085;
   for (let i = 0; i < rays.length; i++) {
     if (!rays[i]) continue;
     // sector 0 starts at +x (east on screen) and turns counter-clockwise in world coords
@@ -560,17 +564,22 @@ function drawAimRose(ctx, md, view, px, py, scale, w, h) {
     ctx.moveTo(0, 0);
     ctx.arc(0, 0, len, -a0, -a1, true);
     ctx.closePath();
-    ctx.fillStyle = `rgba(125, 240, 212, ${0.12 + 0.4 * (rays[i] / max)})`;
+      ctx.fillStyle = `rgba(125, 240, 212, ${0.10 + 0.45 * (rays[i] / max)})`;
     ctx.fill();
   }
+  ctx.strokeStyle = 'rgba(125, 240, 212, 0.35)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(0, 0, base * 1.05, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.beginPath();
   ctx.arc(0, 0, 3, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(200, 255, 245, 0.9)';
   ctx.fill();
-  ctx.font = '600 11px Inter, Arial';
-  ctx.fillStyle = 'rgba(180, 245, 235, 0.75)';
+  ctx.font = '600 10px Inter, Arial';
+  ctx.fillStyle = 'rgba(180, 245, 235, 0.8)';
   ctx.textAlign = 'center';
-  ctx.fillText('aim rose', 0, base * 1.45);
+  ctx.fillText('aim rose', 0, base * 1.42);
   ctx.textAlign = 'start';
   ctx.restore();
 }
