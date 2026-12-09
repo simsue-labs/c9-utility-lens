@@ -829,7 +829,7 @@ async function renderInsights() {
     const h = hot[0];
     cards.push({
       tag: 'Origin hot spot',
-      title: `Top ${SHORT_PHASE[h.phase]} origin is ${h.region.replace('-', ' ')}`,
+      title: `Top ${SHORT_PHASE[h.phase]} origin is ${regionOf(md, h).replace('-', ' ')}`,
       stat: pct(h.share, 1),
       body: `${h.n.toLocaleString()} casts start in this cell (${h.site} site, ${metres(
         Math.hypot(h.x - nearestSite(md, h).x, h.y - nearestSite(md, h).y)
@@ -881,9 +881,9 @@ async function renderInsights() {
     cards.push({
       tag: 'Side split',
       title: 'Early util looks different from each side',
-      stat: `${atk[0].region.replace('-', ' ')} vs ${def[0].region.replace('-', ' ')}`,
-      body: `Attackers start their early util from the ${atk[0].region.replace('-', ' ')} third
-        (${pct(atk[0].share, 1)} of their early casts); defenders from the ${def[0].region.replace('-', ' ')} third
+      stat: `${regionOf(md, atk[0]).replace('-', ' ')} vs ${regionOf(md, def[0]).replace('-', ' ')}`,
+      body: `Attackers start their early util from the ${regionOf(md, atk[0]).replace('-', ' ')} third
+        (${pct(atk[0].share, 1)} of their early casts); defenders from the ${regionOf(md, def[0]).replace('-', ' ')} third
         (${pct(def[0].share, 1)}). Flank pressure into the attackers' setup lane is the cheapest counter.`,
       meta: ['early phase', 'both sides'],
       action: { phase: 'early', side: 'attacker' },
@@ -921,6 +921,12 @@ async function renderInsights() {
       await renderAtlas();
     })
   );
+}
+
+function regionOf(md, h) {
+  const nx = (h.x - md.bounds.min.x) / (md.bounds.max.x - md.bounds.min.x);
+  const ny = (h.y - md.bounds.min.y) / (md.bounds.max.y - md.bounds.min.y);
+  return region(nx, ny);
 }
 
 function nearestSite(md, h) {
