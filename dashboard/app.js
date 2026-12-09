@@ -71,6 +71,7 @@ function metres(cm) {
 }
 
 (async function init() {
+  try {
   const res = await fetch('data/meta.json');
   META.data = await res.json();
   const meta = META.data;
@@ -107,6 +108,11 @@ function metres(cm) {
   await renderAtlas();
   renderScout();
   renderInsights();
+  } catch (err) {
+    window.__errs.push(String(err && err.stack ? err.stack.split('\n')[0] : err));
+    const c = $('#coverage');
+    if (c) c.innerHTML = `<span style="color:#ff8fa3">error: ${String(err).slice(0, 160)}</span>`;
+  }
 })();
 
 function bindEvents() {
@@ -254,12 +260,14 @@ function viewOf(mapData, { allPhases = false } = {}) {
     for (const ph of phases) {
       const s = keyObj[`${side}|${ph}`];
       if (!s) continue;
+      let sub = 0;
       for (const [i, c] of decode(s)) {
         counts.set(i, (counts.get(i) || 0) + c);
-        n += c;
+        sub += c;
       }
-      perPhase[ph] = (perPhase[ph] || 0) + c;
-      perSide[side] = (perSide[side] || 0) + c;
+      n += sub;
+      perPhase[ph] = (perPhase[ph] || 0) + sub;
+      perSide[side] = (perSide[side] || 0) + sub;
     }
   }
   return { counts, n, perPhase, perSide, layer, key, keyObj, sides };
