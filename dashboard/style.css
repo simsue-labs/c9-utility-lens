@@ -155,13 +155,13 @@ select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-o
 .card .big { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); font-size: 12px; }
 .meter { height: 5px; background: #0d1522; border-radius: 3px; margin: 10px 0 6px; overflow: hidden; }
-.meter span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+.meter span { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
 
 .bars { display: grid; gap: 7px; }
 .bar-row { display: grid; grid-template-columns: 82px 1fr 44px; gap: 8px; align-items: center; font-size: 12px; }
 .bar-row .lab { color: var(--muted); }
 .bar-row .track { height: 8px; background: #0d1522; border-radius: 4px; overflow: hidden; }
-.bar-row .fill { height: 100%; background: linear-gradient(90deg, #1f6feb, #4db4ff); }
+.bar-row .fill { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #1f6feb, #4db4ff); }
 .bar-row .val { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
 
 .list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 12.5px; }
