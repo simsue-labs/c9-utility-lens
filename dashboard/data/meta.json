@@ -103,7 +103,7 @@
   "abyss": {
    "casts": 42430,
    "games": 56,
-   "bytes": 420748,
+   "bytes": 426996,
    "slices": {
     "all": 10,
     "agent": 210,
@@ -116,7 +116,7 @@
   "ascent": {
    "casts": 124176,
    "games": 190,
-   "bytes": 876996,
+   "bytes": 890796,
    "slices": {
     "all": 10,
     "agent": 253,
@@ -129,7 +129,7 @@
   "bind": {
    "casts": 80226,
    "games": 140,
-   "bytes": 604027,
+   "bytes": 614515,
    "slices": {
     "all": 10,
     "agent": 262,
@@ -142,7 +142,7 @@
   "breeze": {
    "casts": 49768,
    "games": 81,
-   "bytes": 443561,
+   "bytes": 449986,
    "slices": {
     "all": 10,
     "agent": 214,
@@ -155,7 +155,7 @@
   "corrode": {
    "casts": 57370,
    "games": 86,
-   "bytes": 531632,
+   "bytes": 539225,
    "slices": {
     "all": 10,
     "agent": 229,
@@ -168,7 +168,7 @@
   "fracture": {
    "casts": 58146,
    "games": 94,
-   "bytes": 563723,
+   "bytes": 571321,
    "slices": {
     "all": 10,
     "agent": 218,
@@ -181,7 +181,7 @@
   "haven": {
    "casts": 282120,
    "games": 419,
-   "bytes": 1821545,
+   "bytes": 1845663,
    "slices": {
     "all": 10,
     "agent": 252,
@@ -194,7 +194,7 @@
   "icebox": {
    "casts": 67888,
    "games": 119,
-   "bytes": 559047,
+   "bytes": 567400,
    "slices": {
     "all": 10,
     "agent": 200,
@@ -207,7 +207,7 @@
   "lotus": {
    "casts": 230564,
    "games": 338,
-   "bytes": 1610249,
+   "bytes": 1633925,
    "slices": {
     "all": 10,
     "agent": 276,
@@ -220,7 +220,7 @@
   "pearl": {
    "casts": 154531,
    "games": 182,
-   "bytes": 1094607,
+   "bytes": 1112516,
    "slices": {
     "all": 10,
     "agent": 239,
@@ -233,7 +233,7 @@
   "split": {
    "casts": 150099,
    "games": 233,
-   "bytes": 1080548,
+   "bytes": 1096955,
    "slices": {
     "all": 10,
     "agent": 246,
@@ -246,7 +246,7 @@
   "summit": {
    "casts": 1981,
    "games": 3,
-   "bytes": 57932,
+   "bytes": 58023,
    "slices": {
     "all": 10,
     "agent": 103,
@@ -259,7 +259,7 @@
   "sunset": {
    "casts": 98731,
    "games": 140,
-   "bytes": 749519,
+   "bytes": 762067,
    "slices": {
     "all": 10,
     "agent": 216,

@@ -20,7 +20,7 @@ Built for the **Sky's The Limit 2026 – Cloud9 x JetBrains** hackathon, categor
 
 | Tab | Question it answers |
 |---|---|
-| **Atlas** | Where does utility get cast on this map, from which cells, aiming where, in which round phase, by which agent / ability / team / player / event band? |
+| **Atlas** | Where does utility get cast on this map, from which cells, aiming where, in which round phase, by which agent / ability / team / player / event band? The aim rays are drawn per origin cell from that cell's dominant cast direction in the selected slices. |
 | **Cloud9 Scout** | What does Cloud9 (and Cloud9 GC) actually do with their utility — agent pool, phase profile, map load, and how it compares to a chosen opponent on the same map? |
 | **Counter Insights** | What should the other side prepare for, band by band (VCT Americas / Masters / Game Changers)? Each card is generated from measured distributions, with its sample size. |
 | **Method** | Full pipeline, coverage and data limits. |

@@ -158,6 +158,7 @@ def main():
 
         cube = defaultdict(Counter)
         rays = defaultdict(Counter)
+        cell_sectors = defaultdict(Counter)  # (slice, cell) -> sector counts
         for row in df[["side", "phase", "agent", "ability", "team", "cell", "sector",
                        "band", "player_id", "player"]].itertuples(index=False):
             side, phase, agent, ability, team, cell, sector, band, pid, pname = row
@@ -176,6 +177,7 @@ def main():
             rays[("team", team, phase)][sector] += 1
             if pid in keep:
                 rays[("player", pname, phase)][sector] += 1
+            cell_sectors[(sl, cell)][sector] += 1
 
         layers = {"all": {}, "agent": {}, "ability": {}, "team": {}, "band": {}, "player": {}}
         for (layer, key, sl), cnt in cube.items():
@@ -204,6 +206,19 @@ def main():
                 for c, n in cnt.most_common(4)
             ]
 
+        # per-slice dominant aim direction per origin cell (for the aim rays overlay)
+        cell_aim = {}
+        for (sl, cell), cnt in cell_sectors.items():
+            total = sum(cnt.values())
+            if total < 25:
+                continue
+            sector, n = cnt.most_common(1)[0]
+            cell_aim.setdefault(sl, []).append((cell, sector, n, total))
+        cell_rays = {
+            sl: ",".join(f"{c}:{sec}:{n}:{tot}" for c, sec, n, tot in sorted(items))
+            for sl, items in cell_aim.items()
+        }
+
         hotspots = {
             sl: hotspot_list(cube.get(("all", "", sl)))
             for sl in [f"{s2}|{p}" for s2 in ("attacker", "defender") for p in PHASES]
@@ -224,6 +239,7 @@ def main():
             "sites": sites[m],
             "layers": layers,
             "rays": ray_out,
+            "cellRays": cell_rays,
             "hotspots": hotspots,
             "bandHotspots": band_hotspots,
             "bands": {
@@ -304,7 +320,7 @@ def main():
         dmin, dmax = df["occurred_at"].min(), df["occurred_at"].max()
         date_min = dmin if date_min is None or dmin < date_min else date_min
         date_max = dmax if date_max is None or dmax > date_max else date_max
-        del df, cube, rays
+        del df, cube, rays, cell_sectors, cell_aim, cell_rays
         print(f"{m}: {totals[m]['casts']:,} casts, {totals[m]['bytes']/1e6:.2f} MB", flush=True)
 
     # ------------------------------------------------------------------ meta

@@ -16,7 +16,7 @@ const BAND_LABEL = {
 };
 const ORDER_LABEL = { all: 'All utility', agent: 'Agent', ability: 'Ability', team: 'Team', player: 'Player', band: 'Event band' };
 
-const DATA_VERSION = '20261210a'; // bump whenever dashboard/data is regenerated
+const DATA_VERSION = '20261210b'; // bump whenever dashboard/data is regenerated
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -506,8 +506,12 @@ function drawMap() {
   ctx.filter = 'none';
   ctx.restore();
 
-  // aim rose at the weighted centroid of the shown casts
-  if (state.rays && view.n > 0) drawAimRose(ctx, md, view, px, py, scale, w, h);
+  // aim rays: per-origin dominant cast direction for the selected slices
+  if (state.rays && view.n > 0) {
+    if (!drawAimRays(ctx, md, view, px, py, scale, w, h)) {
+      drawAimRose(ctx, md, view, px, py, scale, w, h);
+    }
+  }
 
   // site clusters
   if (state.sites) {
@@ -552,6 +556,74 @@ function heatColor(t) {
   const a = stops[i];
   const b = stops[i + 1];
   return [0, 1, 2].map((k) => Math.round(a[k] + (b[k] - a[k]) * f));
+}
+
+function cellRayMap(md) {
+  if (!md.cellRays) return null;
+  const cacheKey = `rays:${md.name}:${state.side}:${[...state.phases].sort().join(',')}`;
+  if (cellCache.has(cacheKey)) return cellCache.get(cacheKey);
+  const slices = [];
+  for (const side of state.side === 'both' ? ['attacker', 'defender'] : [state.side]) {
+    for (const ph of state.phases) slices.push(`${side}|${ph}`);
+  }
+  const acc = new Map(); // cell -> {sector: count}
+  for (const sl of slices) {
+    const raw = md.cellRays[sl];
+    if (!raw) continue;
+    for (const part of raw.split(',')) {
+      const [cell, sector, n] = part.split(':').map(Number);
+      let entry = acc.get(cell);
+      if (!entry) acc.set(cell, (entry = new Map()));
+      entry.set(sector, (entry.get(sector) || 0) + n);
+    }
+  }
+  const out = new Map();
+  for (const [cell, entry] of acc) {
+    let best = null;
+    for (const [sector, n] of entry) if (!best || n > best[1]) best = [sector, n];
+    out.set(cell, best[0]);
+  }
+  cellCache.set(cacheKey, out);
+  return out;
+}
+
+function drawAimRays(ctx, md, view, px, py, scale, w, h) {
+  const rayMap = cellRayMap(md);
+  if (!rayMap || !rayMap.size) return false;
+  const { bounds, grid } = md;
+  const maxCount = Math.max(...view.counts.values());
+  const base = Math.min(w, h) * scale * 0.075;
+  const top = [...view.counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 45);
+  let drawn = 0;
+  ctx.save();
+  for (const [cell, count] of top) {
+    const sector = rayMap.get(cell);
+    if (sector === undefined) continue;
+    const cx = px(bounds.min.x + ((cell % grid) + 0.5) * (w / grid));
+    const cy = py(bounds.min.y + (Math.floor(cell / grid) + 0.5) * (h / grid));
+    const angle = -((sector + 0.5) / 16) * Math.PI * 2; // screen y is inverted
+    const len = base * (0.35 + 0.9 * Math.sqrt(count / maxCount));
+    const x2 = cx + Math.cos(angle) * len;
+    const y2 = cy + Math.sin(angle) * len;
+    const alpha = 0.35 + 0.55 * Math.min(1, count / maxCount);
+    ctx.strokeStyle = `rgba(125, 240, 212, ${alpha})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    const head = len * 0.22;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - Math.cos(angle - 0.45) * head, y2 - Math.sin(angle - 0.45) * head);
+    ctx.lineTo(x2 - Math.cos(angle + 0.45) * head, y2 - Math.sin(angle + 0.45) * head);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(160, 250, 235, ${alpha})`;
+    ctx.fill();
+    drawn++;
+  }
+  ctx.restore();
+  return drawn > 0;
 }
 
 function drawAimRose(ctx, md, view, px, py, scale, w, h) {
