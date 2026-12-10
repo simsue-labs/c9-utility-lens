@@ -908,8 +908,8 @@ async function renderInsights() {
       tag: 'Side split',
       title: 'Early util looks different from each side',
       stat: `${regionOf(md, atk[0]).replace('-', ' ')} vs ${regionOf(md, def[0]).replace('-', ' ')}`,
-      body: `Attackers start their early util from the ${regionOf(md, atk[0]).replace('-', ' ')} third
-        (${pct(atk[0].share, 1)} of their early casts); defenders from the ${regionOf(md, def[0]).replace('-', ' ')} third
+      body: `Attackers start their early utility from the ${regionOf(md, atk[0]).replace('-', ' ')}
+        (${pct(atk[0].share, 1)} of their early casts), defenders from the ${regionOf(md, def[0]).replace('-', ' ')}
         (${pct(def[0].share, 1)}). Flank pressure into the attackers' setup lane is the cheapest counter.`,
       meta: ['early phase', 'both sides'],
       action: { phase: 'early', side: 'attacker' },
