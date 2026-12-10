@@ -16,6 +16,8 @@ const BAND_LABEL = {
 };
 const ORDER_LABEL = { all: 'All utility', agent: 'Agent', ability: 'Ability', team: 'Team', player: 'Player', band: 'Event band' };
 
+const DATA_VERSION = '20261210a'; // bump whenever dashboard/data is regenerated
+
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 
@@ -72,7 +74,7 @@ function metres(cm) {
 
 (async function init() {
   try {
-  const res = await fetch('data/meta.json');
+  const res = await fetch(`data/meta.json?v=${DATA_VERSION}`);
   META.data = await res.json();
   const meta = META.data;
 
@@ -209,7 +211,7 @@ async function loadMap(name) {
   let lastErr;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const r = await fetch(`data/map_${name}.json`, { cache: 'force-cache' });
+      const r = await fetch(`data/map_${name}.json?v=${DATA_VERSION}`, { cache: 'force-cache' });
       if (!r.ok) throw new Error(`HTTP ${r.status} for map_${name}.json`);
       const j = await r.json();
       mapCache.set(name, j);
@@ -556,23 +558,19 @@ function drawAimRose(ctx, md, view, px, py, scale, w, h) {
   const rays = raysOf(md);
   const total = rays.reduce((a, b) => a + b, 0);
   if (!total) return;
-  // centroid of shown casts
-  let sx = 0;
-  let sy = 0;
-  let sn = 0;
-  for (const [cell, c] of view.counts) {
-    sx += (cell % md.grid) * c;
-    sy += Math.floor(cell / md.grid) * c;
-    sn += c;
-  }
-  const { bounds, grid } = md;
-  const cx = px(bounds.min.x + ((sx / sn) + 0.5) * (w / grid));
-  const cy = py(bounds.min.y + ((sy / sn) + 0.5) * (h / grid));
+  const base = Math.min(w, h) * scale * 0.09;
+  const cx = 26 + base * 1.5;
+  const cy = 26 + base * 1.5;
   const max = Math.max(...rays);
 
   ctx.save();
   ctx.translate(cx, cy);
-  const base = Math.min(w, h) * scale * 0.085;
+  ctx.beginPath();
+  ctx.arc(0, 0, base * 1.45, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(7, 12, 20, 0.78)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(125, 240, 212, 0.25)';
+  ctx.stroke();
   for (let i = 0; i < rays.length; i++) {
     if (!rays[i]) continue;
     // sector 0 starts at +x (east on screen) and turns counter-clockwise in world coords
@@ -596,9 +594,9 @@ function drawAimRose(ctx, md, view, px, py, scale, w, h) {
   ctx.fillStyle = 'rgba(200, 255, 245, 0.9)';
   ctx.fill();
   ctx.font = '600 10px Inter, Arial';
-  ctx.fillStyle = 'rgba(180, 245, 235, 0.8)';
+  ctx.fillStyle = 'rgba(180, 245, 235, 0.85)';
   ctx.textAlign = 'center';
-  ctx.fillText('aim rose', 0, base * 1.42);
+  ctx.fillText('aim rose', 0, base * 1.2);
   ctx.textAlign = 'start';
   ctx.restore();
 }
