@@ -61,8 +61,8 @@ function region(nx, ny) {
   const ns = ny > 0.66 ? 'north' : ny < 0.34 ? 'south' : '';
   const ew = nx > 0.66 ? 'east' : nx < 0.34 ? 'west' : '';
   if (ns && ew) return `${ns}-${ew}`;
-  if (ns) return `${ns} band`;
-  if (ew) return `${ew} band`;
+  if (ns) return `${ns} half`;
+  if (ew) return `${ew} half`;
   return 'map centre';
 }
 
