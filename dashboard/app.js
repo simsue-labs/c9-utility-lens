@@ -121,6 +121,8 @@ function bindEvents() {
       state.tab = b.dataset.tab;
       $$('.tab').forEach((x) => x.classList.toggle('active', x === b));
       $$('.panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${state.tab}`));
+      if (state.tab === 'scout') renderScout();
+      if (state.tab === 'insights') renderInsights();
     })
   );
 
@@ -204,10 +206,20 @@ function bindEvents() {
 /* ------------------------------------------------------------------ atlas */
 async function loadMap(name) {
   if (mapCache.has(name)) return mapCache.get(name);
-  const r = await fetch(`data/map_${name}.json`);
-  const j = await r.json();
-  mapCache.set(name, j);
-  return j;
+  let lastErr;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const r = await fetch(`data/map_${name}.json`, { cache: 'force-cache' });
+      if (!r.ok) throw new Error(`HTTP ${r.status} for map_${name}.json`);
+      const j = await r.json();
+      mapCache.set(name, j);
+      return j;
+    } catch (err) {
+      lastErr = err;
+      await new Promise((res) => setTimeout(res, 400));
+    }
+  }
+  throw lastErr;
 }
 
 function fillLayerValues() {
@@ -779,7 +791,14 @@ function switchTab(name) {
 }
 
 async function renderInsights() {
-  const md = await loadMap(state.insightMap);
+  let md;
+  try {
+    md = await loadMap(state.insightMap);
+  } catch (err) {
+    $('#insightBody').innerHTML =
+      `<p class="muted">Could not load ${state.insightMap} (${String(err).slice(0, 80)}). Reload the page to retry.</p>`;
+    return;
+  }
   const band = state.bandView;
   const bandData = md.bands[band];
   const body = $('#insightBody');

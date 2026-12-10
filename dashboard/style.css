@@ -160,7 +160,7 @@ select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-o
 .bars { display: grid; gap: 7px; }
 .bar-row { display: grid; grid-template-columns: 82px 1fr 44px; gap: 8px; align-items: center; font-size: 12px; }
 .bar-row .lab { color: var(--muted); }
-.bar-row .track { height: 8px; background: #0d1522; border-radius: 4px; overflow: hidden; }
+.bar-row .track { height: 9px; background: #1a2434; border-radius: 4px; overflow: hidden; }
 .bar-row .fill { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #1f6feb, #4db4ff); }
 .bar-row .val { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
 
