@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "coverage": {
   "series": 856,
   "games": 2081,
@@ -65,7 +65,7 @@
   "late",
   "post-plant"
  ],
- "grid": 48,
+ "grid": 32,
  "sectors": 16,
  "bands": {
   "game-changers": {
@@ -103,155 +103,155 @@
   "abyss": {
    "casts": 42430,
    "games": 56,
-   "bytes": 634789,
+   "bytes": 420748,
    "slices": {
     "all": 10,
     "agent": 210,
-    "ability": 592,
-    "team": 571,
+    "ability": 549,
+    "team": 360,
     "band": 20,
-    "player": 110
+    "player": 10
    }
   },
   "ascent": {
    "casts": 124176,
    "games": 190,
-   "bytes": 1357128,
+   "bytes": 876996,
    "slices": {
     "all": 10,
     "agent": 253,
-    "ability": 758,
-    "team": 1145,
+    "ability": 721,
+    "team": 859,
     "band": 30,
-    "player": 746
+    "player": 99
    }
   },
   "bind": {
    "casts": 80226,
    "games": 140,
-   "bytes": 958756,
+   "bytes": 604027,
    "slices": {
     "all": 10,
     "agent": 262,
-    "ability": 767,
-    "team": 921,
+    "ability": 731,
+    "team": 598,
     "band": 20,
-    "player": 347
+    "player": 10
    }
   },
   "breeze": {
    "casts": 49768,
    "games": 81,
-   "bytes": 663866,
+   "bytes": 443561,
    "slices": {
     "all": 10,
     "agent": 214,
-    "ability": 560,
-    "team": 581,
+    "ability": 521,
+    "team": 419,
     "band": 10,
-    "player": 200
+    "player": 30
    }
   },
   "corrode": {
    "casts": 57370,
    "games": 86,
-   "bytes": 768084,
+   "bytes": 531632,
    "slices": {
     "all": 10,
     "agent": 229,
-    "ability": 665,
-    "team": 676,
+    "ability": 631,
+    "team": 489,
     "band": 20,
-    "player": 78
+    "player": 0
    }
   },
   "fracture": {
    "casts": 58146,
    "games": 94,
-   "bytes": 846050,
+   "bytes": 563723,
    "slices": {
     "all": 10,
     "agent": 218,
-    "ability": 588,
-    "team": 690,
+    "ability": 528,
+    "team": 468,
     "band": 20,
-    "player": 206
+    "player": 40
    }
   },
   "haven": {
    "casts": 282120,
    "games": 419,
-   "bytes": 2966655,
+   "bytes": 1821545,
    "slices": {
     "all": 10,
     "agent": 252,
-    "ability": 781,
-    "team": 1546,
+    "ability": 733,
+    "team": 1318,
     "band": 30,
-    "player": 2574
+    "player": 940
    }
   },
   "icebox": {
    "casts": 67888,
    "games": 119,
-   "bytes": 830103,
+   "bytes": 559047,
    "slices": {
     "all": 10,
     "agent": 200,
-    "ability": 616,
-    "team": 803,
+    "ability": 603,
+    "team": 539,
     "band": 30,
-    "player": 99
+    "player": 0
    }
   },
   "lotus": {
    "casts": 230564,
    "games": 338,
-   "bytes": 2698222,
+   "bytes": 1610249,
    "slices": {
     "all": 10,
     "agent": 276,
-    "ability": 850,
-    "team": 1441,
+    "ability": 802,
+    "team": 1190,
     "band": 30,
-    "player": 2115
+    "player": 549
    }
   },
   "pearl": {
    "casts": 154531,
    "games": 182,
-   "bytes": 1754263,
+   "bytes": 1094607,
    "slices": {
     "all": 10,
     "agent": 239,
-    "ability": 672,
-    "team": 1154,
+    "ability": 622,
+    "team": 980,
     "band": 30,
-    "player": 1082
+    "player": 320
    }
   },
   "split": {
    "casts": 150099,
    "games": 233,
-   "bytes": 1731729,
+   "bytes": 1080548,
    "slices": {
     "all": 10,
     "agent": 246,
-    "ability": 740,
-    "team": 1166,
+    "ability": 709,
+    "team": 909,
     "band": 30,
-    "player": 1127
+    "player": 220
    }
   },
   "summit": {
    "casts": 1981,
    "games": 3,
-   "bytes": 71311,
+   "bytes": 57932,
    "slices": {
     "all": 10,
     "agent": 103,
-    "ability": 179,
-    "team": 39,
+    "ability": 136,
+    "team": 20,
     "band": 10,
     "player": 0
    }
@@ -259,14 +259,14 @@
   "sunset": {
    "casts": 98731,
    "games": 140,
-   "bytes": 1205269,
+   "bytes": 749519,
    "slices": {
     "all": 10,
     "agent": 216,
-    "ability": 649,
-    "team": 846,
+    "ability": 620,
+    "team": 708,
     "band": 30,
-    "player": 503
+    "player": 30
    }
   }
  },

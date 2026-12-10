@@ -51,7 +51,7 @@ code:
 * `pipeline/extract_casts.py` — streaming reader over `zstandard` (no full-file loads), the
   `seriesStateDelta` vs `seriesState` game-id rule, and the round-phase state machine.
 * `pipeline/build_dashboard_data.py` — the per-map scan that keeps memory flat, and the sparse
-  cell encoding (`"12:3,45:1"`) that keeps 1.4 M casts inside a 17 MB static payload.
+  cell encoding (`"12:3,45:1"`) that keeps 1.4 M casts inside a 10 MB static payload.
 * `dashboard/app.js` — layer resolution, aim-rose geometry and the counter-note generation.
 
 ## Environment note

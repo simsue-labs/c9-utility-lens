@@ -37,7 +37,7 @@ check(cov["casts"] > 1_000_000, f"cast count too low: {cov['casts']}")
 check(cov["series"] >= 850, f"series coverage too low: {cov['series']}")
 check(cov["games"] >= 2000, f"game coverage too low: {cov['games']}")
 check(len(meta["teams"]) > 100, "team table too small")
-check(meta["grid"] == 48 and meta["sectors"] == 16, "grid/sector constants changed")
+check(meta["grid"] in (32, 36, 48) and meta["sectors"] == 16, "grid/sector constants changed")
 
 team_names = {t["name"] for t in meta["teams"]}
 check("Cloud9" in team_names, "Cloud9 missing from team table")

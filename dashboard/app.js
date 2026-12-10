@@ -308,7 +308,14 @@ async function renderAtlas() {
     ? `${pct(share)} of this map's ${md.casts.toLocaleString()} casts. ` +
       (view.n < 200 ? 'Low sample — treat single hot cells as anecdote.' : 'Solid sample.')
     : 'No casts match the current filter.';
+  const layerMissing =
+    state.layer !== 'all' && !((md.layers[state.layer] || {})[state.layerValue]);
   $('#empty').hidden = view.n > 0;
+  if (view.n === 0) {
+    $('#empty').textContent = layerMissing
+      ? `This map has no aggregated heatmap for “${state.layerValue}” (below the sample threshold). Pick another value, or widen the filters.`
+      : 'No casts for this filter combination — widen the side or phase filter.';
+  }
 
   // phase split (all phases, highlighting selection)
   const totalAll = phaseAll.n || 1;

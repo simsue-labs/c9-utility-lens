@@ -49,7 +49,7 @@ GRID feed (JSONL.zst)            ability supplement (JSONL.zst)
                             │  one row per cast (~1.4 M rows)
                             ▼
                 pipeline/build_dashboard_data.py
-                  · grid cells (48×48 over map bounds)
+                  · grid cells (32×32 over map bounds)
                   · aim sectors (16 bins)
                   · site clusters from bomb plants (k-means)
                   · aggregate cubes: all / agent / ability / team / player / band × side × phase

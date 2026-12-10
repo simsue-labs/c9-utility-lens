@@ -20,10 +20,11 @@ import numpy as np
 import pandas as pd
 import pyarrow.dataset as ds
 
-GRID = 48  # heatmap cells per axis
+GRID = 32  # heatmap cells per axis
 SECTORS = 16  # aim direction bins
 PHASES = ["freeze", "early", "mid", "late", "post-plant"]
 MIN_SLICE = 3  # drop filter slices with fewer casts
+MIN_LAYER_TOTAL = {"team": 400, "player": 800, "ability": 30, "agent": 20}  # keep the static payload small
 SITE_RADIUS = 900.0  # cm: casts within this radius of a site centroid count as "near site"
 
 COLUMNS = [
@@ -180,6 +181,11 @@ def main():
         for (layer, key, sl), cnt in cube.items():
             if sum(cnt.values()) >= MIN_SLICE:
                 layers[layer].setdefault(key, {})[sl] = pack(cnt)
+        for layer, floor in MIN_LAYER_TOTAL.items():
+            layers[layer] = {
+                k: v for k, v in layers[layer].items()
+                if sum(int(p.split(":")[1]) for c in v.values() for p in c.split(",")) >= floor
+            }
         ray_out = {}
         for (layer, key, ph), cnt in rays.items():
             ray_out.setdefault(layer, {}).setdefault(key, {})[ph] = [
