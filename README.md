@@ -131,7 +131,8 @@ tests/                             aggregate contract checks
   `*.parquet`.
 * Only aggregate counts (grid cells, direction histograms, cluster centroids, per-team/per-agent
   totals) are published. No single cast, position or round can be recovered from them.
-* Code and documentation are MIT licensed. Match data is © GRID eSports GmbH and Riot Games, Inc.,
+* Code and documentation are MIT licensed (see [LICENSE](LICENSE)). Match data is © GRID eSports GmbH and Riot Games, Inc.,
+  with the full notice in [DATA.md](DATA.md),
   used under the hackathon license. VALORANT is a trademark of Riot Games, Inc. This project is not
   endorsed by Riot Games.
 
