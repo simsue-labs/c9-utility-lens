@@ -6,7 +6,7 @@ Built for the **Sky's The Limit 2026 – Cloud9 x JetBrains** hackathon, categor
 *VAL/GC Utility Placement & Ability Analysis Engine*.
 
 > **Live demo:** https://simsue-labs.github.io/c9-utility-lens/
-> **Video:** _(3-minute walkthrough — linked from the Devpost submission)_
+> **Video (2:29):** https://youtu.be/5cH5ceR7j5M
 
 | Atlas | Cloud9 Scout |
 |---|---|
